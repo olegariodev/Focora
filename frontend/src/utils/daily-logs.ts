@@ -34,7 +34,9 @@ export function fillDailyStats(
 
 export function getWeeklyChartData(daily: DailyStat[]) {
   return daily.slice(-7).map((stat) => ({
-    label: WEEKDAY_SHORT[new Date(stat.date).getDay()],
+    // Noon local time: a bare yyyy-mm-dd parses as UTC midnight, which is
+    // still the previous weekday in Brazil.
+    label: WEEKDAY_SHORT[new Date(`${stat.date}T12:00:00`).getDay()],
     hours: Math.round((stat.minutes / 60) * 10) / 10,
   }))
 }
